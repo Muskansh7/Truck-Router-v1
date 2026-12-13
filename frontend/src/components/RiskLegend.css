@@ -1,0 +1,210 @@
+.risk-legend {
+  flex-shrink: 0;
+}
+
+.risk-legend .card-header {
+  padding-bottom: var(--space-3);
+}
+
+.risk-legend .card-body {
+  padding-top: var(--space-3);
+}
+
+.legend-section {
+  margin-bottom: var(--space-4);
+}
+
+.legend-section h4 {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-3);
+}
+
+.legend-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+}
+
+.legend-item:hover {
+  background-color: var(--color-bg);
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.legend-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.legend-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.legend-desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.legend-divider {
+  height: 1px;
+  background-color: var(--color-border);
+  margin: var(--space-3) 0;
+}
+
+/* Threshold Table */
+.threshold-table {
+  overflow-x: auto;
+}
+
+.threshold-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.threshold-table th,
+.threshold-table td {
+  padding: var(--space-2) var(--space-1);
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.threshold-table th {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.threshold-table td:first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.threshold-table td:first-child svg {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.threshold-cell {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.threshold-cell.low { background-color: var(--risk-low-bg); color: var(--risk-low); }
+.threshold-cell.moderate { background-color: var(--risk-moderate-bg); color: var(--risk-moderate); }
+.threshold-cell.high { background-color: var(--risk-high-bg); color: var(--risk-high); }
+.threshold-cell.severe { background-color: var(--risk-severe-bg); color: var(--risk-severe); }
+.threshold-cell.no-travel { background-color: var(--risk-no-travel-bg); color: var(--risk-no-travel); }
+
+/* Load Rules */
+.load-rules {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.load-rules li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.load-rules li svg {
+  color: var(--color-warning);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.load-rules strong {
+  color: var(--color-text-primary);
+}
+
+/* Priority Rules */
+.priority-rules {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  counter-reset: priority;
+}
+
+.priority-rules li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  counter-increment: priority;
+}
+
+.priority-rules li::before {
+  content: counter(priority);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.priority-rules strong {
+  color: var(--color-text-primary);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .threshold-table th,
+  .threshold-table td {
+    padding: var(--space-1) var(--space-1);
+    font-size: 10px;
+  }
+
+  .threshold-cell {
+    padding: var(--space-1);
+    font-size: 9px;
+  }
+}

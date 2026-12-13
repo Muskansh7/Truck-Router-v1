@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: truck-routing-backend
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: |
+      pip install -r backend/requirements.txt
+      cd frontend && npm install && npm run build
+      cd ../backend && python manage.py collectstatic --noinput
+    startCommand: gunicorn truck_routing.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "truck-routing-backend.onrender.com"
+      - key: ORS_API_KEY
+        sync: false
+      - key: OPENWEATHER_API_KEY
+        sync: false
+      - key: SERPER_API_KEY
+        sync: false
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+    healthCheckPath: /api/health/
+    autoDeploy: true

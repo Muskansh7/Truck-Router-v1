@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.env/
+
+# Build outputs
+frontend/dist/
+backend/staticfiles/
+
+# Environment files
+.env
+.env.local
+.env.production
+backend/.env
+frontend/.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Database
+backend/db.sqlite3
+*.sqlite3
+
+# Test files
+backend/test_*.py
+test_*.py
+
+# Exclude markdown files except README
+*.md
+!README.md
+
+# Misc
+*.pem
+*.key
+*.crt
