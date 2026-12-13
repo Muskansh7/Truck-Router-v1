@@ -45,6 +45,7 @@ backend/db.sqlite3
 # Test files
 backend/test_*.py
 test_*.py
+test_request.json
 
 # Exclude markdown files except README
 *.md
