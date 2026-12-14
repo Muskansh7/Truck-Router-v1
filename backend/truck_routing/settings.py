@@ -102,10 +102,22 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5180",
     "http://127.0.0.1:5180",
 ]
-# Add production frontend URL
+# Add production frontend URLs (comma-separated)
+FRONTEND_URLS = os.getenv('FRONTEND_URLS', '')
+if FRONTEND_URLS:
+    for url in FRONTEND_URLS.split(','):
+        url = url.strip()
+        if url:
+            CORS_ALLOWED_ORIGINS.append(url)
+# Backward compatibility
 FRONTEND_URL = os.getenv('FRONTEND_URL')
 if FRONTEND_URL:
     CORS_ALLOWED_ORIGINS.append(FRONTEND_URL)
+
+# Allow all Vercel preview deployments
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://.*\.vercel\.app$",
+]
 
 CORS_ALLOW_CREDENTIALS = True
 
